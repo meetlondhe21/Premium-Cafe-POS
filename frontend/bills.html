@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing History | Premium Cafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="bills.css?v=1.1"> 
+</head>
+<body>
+
+<header>
+    <div class="header-content" style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1>🧾 Billing History</h1>
+            <p>View and manage all previous transactions</p>
+        </div>
+        <button class="secondary-btn" onclick="window.location.href='index.html'" style="width: auto; padding: 10px 20px;">
+            ← Back to POS
+        </button>
+    </div>
+</header>
+
+<div class="container" style="flex-direction: column;">
+    <div class="filter-bar" style="margin-bottom: 20px;">
+        <input type="text" id="billSearch" placeholder="Search by name or phone..." oninput="filterBills()" 
+               style="width: 100%; max-width: 400px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 12px; border-radius: 12px;">
+    </div>
+
+    <div id="bills-grid" class="bills-grid">
+        <div class="loader">Fetching history...</div>
+    </div>
+</div>
+
+<script src="bills.js"></script>
+</body>
+</html>

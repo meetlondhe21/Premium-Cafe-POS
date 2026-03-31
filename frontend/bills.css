@@ -1,0 +1,82 @@
+/* Ensure the history page background stays dark */
+body {
+    background-color: #0f172a !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Force the container to behave like a column for the search bar */
+.container {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 20px !important;
+}
+
+/* --- BILLS GRID --- */
+.bills-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+    gap: 25px !important;
+    width: 100% !important;
+    padding: 20px 0 !important;
+}
+
+/* --- BILL CARD --- */
+.bill-card {
+    background: rgba(30, 41, 59, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 20px !important;
+    padding: 20px !important;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.bill-card:hover {
+    border-color: #6366f1 !important;
+    background: rgba(30, 41, 59, 0.9) !important;
+}
+
+.bill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.bill-total {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: #6366f1;
+    font-size: 1.1rem;
+}
+
+.badge {
+    background: #10b981 !important;
+    color: white !important;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.loader {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px;
+    color: #6366f1;
+}

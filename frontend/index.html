@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Cafe POS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>☕ Premium Cafe POS</h1>
+        <p id="date-display"></p> 
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="menu-section">
+        <div class="section-header">
+            <h2>Select Items</h2>
+            <div class="filters">
+                <button class="active" onclick="filterMenu('all')">All</button>
+                <button onclick="filterMenu('beverage')">Beverages</button>
+                <button onclick="filterMenu('fastfood')">Fast Food</button>
+                <button onclick="filterMenu('pizza')">Pizza</button>
+                <button onclick="filterMenu('snacks')">Snacks</button>
+                <button onclick="filterMenu('dessert')">Desserts</button>
+            </div>
+        </div>
+
+        <div id="menu" class="menu-container">
+            <div class="loader">Loading Menu...</div>
+        </div>
+    </div>
+
+    <div class="cart-section">
+        <div class="customer-info">
+            <h2>Customer Details</h2>
+            <div class="input-group">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="tel" id="phone" placeholder="Phone Number" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+        </div>
+
+        <div class="cart-details">
+            <h2>Current Order</h2>
+            <div class="cart-wrapper">
+                <ul id="cart">
+                    <p class="empty-msg">Your cart is empty</p>
+                </ul>
+            </div>
+
+            <div class="summary">
+                <div class="total-row">
+                    <span>Total Amount</span>
+                    <span class="total-price">₹<span id="total">0</span></span>
+                </div>
+                
+                <button class="primary-btn" onclick="placeOrder()">
+                    <span>Generate Bill & Send Email</span>
+                </button>
+                
+                <div class="nav-buttons" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                    <button class="secondary-btn" onclick="window.location.href='booking.html'" style="grid-column: span 2; background: rgba(34, 197, 94, 0.1); border-color: #22c55e; color: #22c55e; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        📅 Reserve a Table
+                    </button>
+
+                    <button class="secondary-btn" onclick="window.location.href='bills.html'" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        📜 History
+                    </button>
+                    
+                    <button class="admin-btn" onclick="window.location.href='login.html'" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        ⚙️ Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+    document.getElementById('date-display').innerText = new Date().toLocaleDateString('en-US', { 
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+    });
+</script>
+
+</body>
+</html>

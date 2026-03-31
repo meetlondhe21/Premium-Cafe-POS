@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reserve a Table | Premium Cafe</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .booking-container { max-width: 500px; margin: 50px auto; background: #1e293b; padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
+        input, select { width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; }
+        .submit-btn { width: 100%; padding: 15px; background: #22c55e; color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="booking-container">
+        <h2 style="text-align: center; margin-bottom: 20px;">📅 Table Reservation</h2>
+        <form id="bookingForm">
+            <input type="text" id="custName" placeholder="Your Name" required>
+            <input type="tel" id="custPhone" placeholder="Phone Number" required>
+            <input type="number" id="guests" placeholder="Number of Guests" min="1" max="10" required>
+            <input type="datetime-local" id="dateTime" required>
+            <select id="tableNum">
+                <option value="1">Table 1 (Window Side)</option>
+                <option value="2">Table 2 (Corner)</option>
+                <option value="3">Table 3 (Center)</option>
+                <option value="4">Table 4 (Outdoor)</option>
+            </select>
+            <button type="submit" class="submit-btn">Request Booking</button>
+        </form>
+        <p id="msg" style="text-align: center; margin-top: 15px;"></p>
+    </div>
+
+    <script>
+        document.getElementById('bookingForm').onsubmit = async (e) => { // ✅ Added async
+    e.preventDefault();
+    
+    const data = {
+        customerName: document.getElementById('custName').value,
+        phone: document.getElementById('custPhone').value,
+        guests: document.getElementById('guests').value,
+        dateTime: document.getElementById('dateTime').value,
+        tableNumber: document.getElementById('tableNum').value
+    };
+
+    try {
+        const res = await fetch("http://localhost:5000/book-table", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await res.json();
+        alert(result.message);
+        if(res.ok) e.target.reset();
+    } catch (err) {
+        alert("Server is not responding. Make sure backend is running!");
+    }
+}
+    </script>
+</body>
+</html>
